@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Match Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Luckiest+Guy&family=Yellowtail&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: una sola tarjeta centrada tipo aviso retro de revista; una pantalla por pregunta, sin navegación.
+   Look fijo (rojo y crema), por eso no hay variante oscura. */
+:root{
+  --paper:#F3EADB;
+  --ink:#D8432A;
+  --ink-deep:#A9301C;
+  --text:#2A1A14;
+  --display:'Shrikhand',Georgia,serif;
+  --poster:'Luckiest Guy','Arial Black',sans-serif;
+  --script:'Yellowtail','Brush Script MT',cursive;
+  --body:'Archivo Narrow','Arial Narrow',Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{min-height:100%}
+body{
+  margin:0;background:var(--paper);color:var(--text);font-family:var(--body);
+  padding-block:20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;justify-content:center;align-items:flex-start;
+}
+.card{
+  box-sizing:border-box;width:100%;max-width:520px;min-height:640px;
+  border:4px solid var(--ink);border-radius:10px;background:var(--paper);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.band{
+  background:var(--ink);color:var(--paper);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 20px;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;
+}
+.band span:last-child{letter-spacing:.12em}
+.screen{flex:1;display:flex;flex-direction:column;padding:28px 24px 24px;min-width:0}
+.screen[hidden]{display:none}
+h1,h2,p{margin:0}
+.title{
+  font-family:var(--display);font-weight:400;color:var(--ink);
+  font-size:clamp(64px,19vw,96px);line-height:.95;transform:rotate(-3deg);
+  margin-top:8px;
+}
+.sub{font-family:var(--poster);font-size:clamp(26px,7vw,34px);letter-spacing:.04em;line-height:1.1;margin-top:26px;color:var(--text)}
+.lead{font-weight:700;font-size:20px;line-height:1.4;margin-top:16px;max-width:30ch}
+.spacer{flex:1;min-height:24px}
+.badge{
+  align-self:flex-end;transform:rotate(8deg);
+  font-family:var(--poster);color:var(--paper);background:var(--ink);
+  width:112px;height:112px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:17px;line-height:1.1;letter-spacing:.05em;margin-bottom:8px;
+}
+.btn{
+  appearance:none;border:4px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);
+  font-family:var(--poster);font-size:clamp(22px,6vw,28px);letter-spacing:.06em;
+  padding:16px 18px;cursor:pointer;width:100%;line-height:1.1;
+  transition:transform .12s ease,background .12s ease,color .12s ease;
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:4px solid var(--text);outline-offset:3px}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--ink-deep);border-color:var(--ink-deep)}
+.count{font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.bar{display:flex;gap:6px;margin-top:10px}
+.bar i{flex:1;height:8px;border:2px solid var(--ink);border-radius:4px;background:transparent}
+.bar i.on{background:var(--ink)}
+.q{
+  font-family:var(--poster);font-size:clamp(34px,9.5vw,46px);line-height:1.08;letter-spacing:.02em;
+  margin-top:30px;text-wrap:balance;
+}
+.answers{display:flex;flex-direction:column;gap:14px}
+.res-kicker{font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.res-title{
+  font-family:var(--display);color:var(--ink);font-weight:400;
+  font-size:clamp(40px,11.5vw,56px);line-height:1.05;transform:rotate(-3deg);transform-origin:left center;margin-top:18px;
+  max-width:100%;overflow-wrap:anywhere;
+}
+.res-text{font-weight:700;font-size:21px;line-height:1.4;margin-top:24px;max-width:30ch}
+.sign{font-family:var(--script);font-size:46px;line-height:1;color:var(--ink);transform:rotate(-3deg);margin-top:8px}
+.stay{font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin-top:18px}
+.in{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none}.btn{transition:none}}
+</style>
+
+<main class="card" aria-live="polite">
+  <div class="band"><span>Spotted Nº 2</span><span id="step">Match Test</span></div>
+
+  <section class="screen" id="intro">
+    <h1 class="title">Match<br>Test</h1>
+    <p class="sub">¿Somos compatibles?</p>
+    <p class="lead">Adivina si eres compatible con tu amiga secreta con solo 6 preguntas.</p>
+    <div class="spacer"></div>
+    <div class="badge">Solo<br>6<br>preguntas</div>
+    <button class="btn solid" id="start" type="button">Empezar</button>
+  </section>
+
+  <section class="screen" id="quiz" hidden>
+    <p class="count" id="count">Pregunta 1 de 6</p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <h2 class="q" id="question"></h2>
+    <div class="spacer"></div>
+    <div class="answers">
+      <button class="btn solid" id="yes" type="button">Obvio que yessss</button>
+      <button class="btn" id="no" type="button">Claro que no</button>
+    </div>
+  </section>
+
+  <section class="screen" id="result" hidden>
+    <p class="res-kicker">Resultado</p>
+    <h2 class="res-title" id="resTitle"></h2>
+    <p class="res-text" id="resText"></p>
+    <div class="spacer"></div>
+    <p class="stay">Stay tuned</p>
+    <p class="sign">tu amiga secreta</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  // Para cambiar una pregunta, edita este arreglo. Con 4 o más "sí" sale MATCH.
+  var QUESTIONS=[
+    "¿Revisas el refri de la oficina aunque sepas que no hay nada tuyo?",
+    "¿Serías capaz de fingir que sabemos bailar en una fiesta?",
+    "¿Crees que todo lo que sobra merece una segunda vida?",
+    "¿Le has pedido disculpas a un objeto después de chocarte con él?",
+    "¿Has dicho “estoy en eso” sin estar en eso?",
+    "¿Has tenido un archivo llamado “final_final_ahora_sí”?"
+  ];
+  var NEEDED=4;
+  var i=0,yes=0;
+  var $=function(id){return document.getElementById(id)};
+  var intro=$('intro'),quiz=$('quiz'),result=$('result');
+
+  function show(el){
+    [intro,quiz,result].forEach(function(s){s.hidden=(s!==el)});
+    el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
+  }
+  function bar(){
+    var b=$('bar');b.innerHTML='';
+    for(var k=0;k<QUESTIONS.length;k++){var d=document.createElement('i');if(k<=i)d.className='on';b.appendChild(d)}
+  }
+  function render(){
+    $('count').textContent='Pregunta '+(i+1)+' de '+QUESTIONS.length;
+    $('step').textContent=(i+1)+' / '+QUESTIONS.length;
+    $('question').textContent=QUESTIONS[i];
+    bar();
+    show(quiz);
+  }
+  function answer(isYes){
+    if(isYes)yes++;
+    i++;
+    if(i<QUESTIONS.length){render();return}
+    var match=yes>=NEEDED;
+    $('step').textContent='Match Test';
+    $('resTitle').innerHTML=match?'It’s a<br>match!':'It’s<br>complicated!';
+    $('resText').textContent=match
+      ?'¿Hacemos buen equipo o no? Tu amiga secreta está emocionada. Está preparando algo para ti.'
+      :'Hay diferencias, pero el compromiso con esta amiga secreta es más fuerte que cualquier incompatibilidad. Está preparando algo para ti.';
+    show(result);
+  }
+  $('start').addEventListener('click',function(){i=0;yes=0;render()});
+  $('yes').addEventListener('click',function(){answer(true)});
+  $('no').addEventListener('click',function(){answer(false)});
+})();
+</script>
+
+</body></html>
