@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Match Test</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,7 +122,7 @@ h1,h2,p{margin:0}
 
 <script>
 (function(){
-  // Para cambiar una pregunta, edita este arreglo. Con 4 o más "sí" sale MATCH.
+  // Para cambiar una pregunta, edita este arreglo. La última pregunta decide: "sí" es MATCH y "no" es COMPLICATED.
   var QUESTIONS=[
     "¿Revisas el refri de la oficina aunque sepas que no hay nada tuyo?",
     "¿Serías capaz de fingir que sabemos bailar en una fiesta?",
@@ -153,10 +152,9 @@ h1,h2,p{margin:0}
     show(quiz);
   }
   function answer(isYes){
-    if(isYes)yes++;
     i++;
     if(i<QUESTIONS.length){render();return}
-    var match=yes>=NEEDED;
+    var match=isYes;
     $('step').textContent='Match Test';
     $('resTitle').innerHTML=match?'It’s a<br>match!':'It’s<br>complicated!';
     $('resText').textContent=match
@@ -169,5 +167,3 @@ h1,h2,p{margin:0}
   $('no').addEventListener('click',function(){answer(false)});
 })();
 </script>
-
-</body></html>
